@@ -2,111 +2,248 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RetinaCare - Project Progress</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetinaCare | DR Screening</title>
 
 <style>
+:root {
+    --blue: #0679ac;
+    --dark: #075b80;
+    --pale: #eaf6fb;
+    --ink: #183545;
+    --muted: #647987;
+    --line: #dce8ee;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 30px;
     font-family: Arial, sans-serif;
-    background: #ffffff;
-    color: #222;
+    background: #f4f8fa;
+    color: var(--ink);
 }
 
-.container {
-    max-width: 950px;
+header {
+    background: white;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+main {
+    max-width: 1100px;
     margin: 30px auto;
-    padding: 35px;
-    border: 1px solid #dddddd;
-    border-radius: 10px;
+    padding: 0 18px;
 }
 
 h1 {
-    text-align: center;
-    color: #176b78;
-    font-size: 34px;
-    margin-bottom: 8px;
+    margin: 8px 0;
 }
 
-.subtitle {
-    text-align: center;
-    color: #666;
-    margin-bottom: 35px;
-    font-size: 15px;
+p {
+    color: var(--muted);
+    line-height: 1.55;
 }
 
-.chart-title {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 30px;
-}
-
-.progress-item {
-    margin-bottom: 23px;
-}
-
-.label-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.progress-bg {
-    width: 100%;
-    height: 18px;
-    background: #e9eeee;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    background: #247c88;
-    border-radius: 20px;
-}
-
-.overall {
-    margin-top: 40px;
-    padding: 25px;
-    text-align: center;
-    background: #eaf4f4;
-    border-radius: 10px;
-}
-
-.overall h2 {
-    color: #176b78;
-    margin: 0 0 12px;
-    font-size: 22px;
-}
-
-.percentage {
-    font-size: 48px;
-    font-weight: bold;
-    color: #176b78;
-}
-
-.footer {
-    text-align: center;
-    margin-top: 25px;
+.muted {
+    color: var(--muted);
     font-size: 13px;
-    color: #777;
 }
 
-@media print {
-    body {
-        padding: 0;
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--dark);
+}
+
+.secondary {
+    background: var(--pale);
+    color: var(--dark);
+}
+
+.card,
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 20px;
+    margin: 14px 0;
+}
+
+.roles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.role {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    text-align: left;
+    padding: 18px;
+}
+
+.role.selected {
+    border: 2px solid var(--blue);
+    background: var(--pale);
+}
+
+input,
+select,
+textarea {
+    padding: 11px;
+    border: 1px solid #cbd9e1;
+    border-radius: 8px;
+    width: 100%;
+    margin: 6px 0 13px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 18px;
+}
+
+nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 5px 0;
+    background: transparent;
+    color: var(--dark);
+}
+
+nav button.active,
+nav button:hover {
+    background: var(--pale);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat strong {
+    font-size: 26px;
+    display: block;
+    margin-top: 8px;
+    color: var(--blue);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+td,
+th {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    color: var(--muted);
+}
+
+.tag {
+    background: var(--pale);
+    color: var(--dark);
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.notice {
+    padding: 13px;
+    background: #fff5df;
+    border-left: 4px solid #d59a32;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.drop {
+    border: 2px dashed #a9cbd9;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    background: #f8fcfe;
+}
+
+img.preview {
+    max-width: 220px;
+    max-height: 180px;
+    display: block;
+    margin: 12px auto;
+}
+
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.status-card{background:#f8fcfe;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.status-card b{display:block;margin-bottom:5px;color:var(--dark)}
+.pill-demo{display:inline-block;background:#fff2d8;color:#825700;border:1px solid #f0d79e;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:bold}
+.pill-ready{display:inline-block;background:#e8f7ef;color:#17633b;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:bold}
+.pipeline{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;background:#fbfdfe}
+.pipeline ol{margin:8px 0;padding-left:22px;line-height:1.8;color:var(--muted)}
+.heatmap-placeholder{min-height:110px;border:1px dashed #a9cbd9;border-radius:10px;display:grid;place-items:center;text-align:center;padding:18px;background:#f8fcfe;color:var(--muted)}
+@media(max-width:750px){.status-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.status-grid{grid-template-columns:1fr}}
+
+@media(max-width:750px) {
+    .roles {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .container {
-        border: none;
-        margin: 0 auto;
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:480px) {
+    .roles {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -114,88 +251,1315 @@ h1 {
 
 <body>
 
-<div class="container">
+<header>
+    <div class="brand">
+        ◉ RetinaCare
+        <small style="font-size:11px;color:#789">DR SCREENING</small>
+    </div>
 
-    <h1>RetinaCare</h1>
+    <button class="secondary" id="logout" onclick="signOut()" hidden>
+        Log out
+    </button>
+</header>
 
-    <p class="subtitle">
-        Diabetic Retinopathy Screening Project
+<main>
+
+<section id="login">
+
+    <div class="muted">
+        EXPLAINABLE AI · COMMUNITY EYE SCREENING
+    </div>
+
+    <h1>Screen early. Refer confidently.</h1>
+
+    <p>
+        A screening workspace for patients, health workers,
+        doctors and PHC / district administrators.
     </p>
 
-    <div class="chart-title">
-        Current Project Progress
+    <div class="roles">
+
+        <button type="button" class="role"
+            onclick="pick('patient',this)">
+            ♙
+            <h3>Patient</h3>
+            <small>Reports, language support and referral status</small>
+        </button>
+
+        <button type="button" class="role"
+            onclick="pick('worker',this)">
+            ✚
+            <h3>Health worker</h3>
+            <small>Fundus image capture, patient files and AI screening</small>
+        </button>
+
+        <button type="button" class="role"
+            onclick="pick('doctor',this)">
+            ⚕
+            <h3>Doctor</h3>
+            <small>Review referred patients and screening images</small>
+        </button>
+
+        <button type="button" class="role"
+            onclick="pick('admin',this)">
+            ▦
+            <h3>PHC / District admin</h3>
+            <small>Camp reports and referral tracking</small>
+        </button>
+
     </div>
 
-    <div class="progress-item">
-        <div class="label-row">
-            <span>Problem Analysis and Scope</span>
-            <span>100%</span>
+    <div class="panel">
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px">
+
+            <button type="button" id="signinTab"
+                onclick="setAuthMode('signin')">
+                Sign in
+            </button>
+
+            <button type="button" class="secondary" id="signupTab"
+                onclick="setAuthMode('signup')">
+                Create account
+            </button>
+
         </div>
-        <div class="progress-bg">
-            <div class="progress-fill" style="width:100%"></div>
-        </div>
+
+        <h3 id="authTitle">
+            Sign in
+            <span id="chosen" class="muted">— choose a role</span>
+        </h3>
+
+        <form id="authForm" onsubmit="handleAuth(event)">
+
+            <label for="uid">User ID / Mobile number</label>
+            <input id="uid" autocomplete="username" required
+                placeholder="Enter your ID or mobile number">
+
+            <label for="userName" id="nameLabel" class="hidden">
+                Full name
+            </label>
+
+            <input id="userName" class="hidden"
+                autocomplete="name" placeholder="Enter your full name">
+
+            <label for="email" id="emailLabel" class="hidden">
+                Email (optional)
+            </label>
+
+            <input id="email" class="hidden" type="email"
+                autocomplete="email" placeholder="name@example.com">
+
+            <label for="password">Password</label>
+
+            <input id="password" type="password"
+                autocomplete="current-password" required minlength="6"
+                placeholder="At least 6 characters">
+
+            <label for="confirmPassword" id="confirmLabel" class="hidden">
+                Confirm password
+            </label>
+
+            <input id="confirmPassword" class="hidden"
+                type="password" autocomplete="new-password"
+                placeholder="Re-enter password">
+
+            <button id="authSubmit" type="submit">
+                Continue →
+            </button>
+
+            <p id="authMessage" class="muted" aria-live="polite">
+                Choose your role, then sign in with your account.
+            </p>
+
+        </form>
+
+        <p class="muted">
+            Prototype note: records and accounts are stored in this browser
+            only. Role-based screens limit what each role can see in this
+            demo, but real patient privacy requires secure server-side
+            authentication, access controls and encrypted storage.
+        </p>
+
     </div>
 
-    <div class="progress-item">
-        <div class="label-row">
-            <span>Datasets Collected</span>
-            <span>100%</span>
-        </div>
-        <div class="progress-bg">
-            <div class="progress-fill" style="width:100%"></div>
-        </div>
-    </div>
+</section>
 
-    <div class="progress-item">
-        <div class="label-row">
-            <span>Preprocessing Pipeline</span>
-            <span>20%</span>
-        </div>
-        <div class="progress-bg">
-            <div class="progress-fill" style="width:20%"></div>
-        </div>
-    </div>
+<section id="workspace" class="layout hidden">
 
-    <div class="progress-item">
-        <div class="label-row">
-            <span>Baseline CNN Model</span>
-            <span>40%</span>
-        </div>
-        <div class="progress-bg">
-            <div class="progress-fill" style="width:40%"></div>
-        </div>
-    </div>
+    <aside class="panel">
 
-    <div class="progress-item">
-        <div class="label-row">
-            <span>Grad-CAM Integration</span>
-            <span>0%</span>
-        </div>
-        <div class="progress-bg">
-            <div class="progress-fill" style="width:0%"></div>
-        </div>
-    </div>
+        <b id="who">User</b>
 
-    <div class="progress-item">
-        <div class="label-row">
-            <span>App UI and Wireframes</span>
-            <span>85%</span>
-        </div>
-        <div class="progress-bg">
-            <div class="progress-fill" style="width:85%"></div>
-        </div>
-    </div>
+        <p class="muted" id="roleName"></p>
+        <p class="muted" id="connectionStatus" aria-live="polite"></p>
 
-    <div class="overall">
-        <h2>Overall Project Progress</h2>
-        <div class="percentage">64%</div>
-    </div>
+        <nav id="nav"></nav>
 
-    <div class="footer">
-        RetinaCare | Project Progress Report
-    </div>
+        <button class="secondary" onclick="signOut()">
+            Sign out
+        </button>
 
+    </aside>
+
+    <div id="view"></div>
+
+</section>
+
+<div class="muted" style="max-width:1100px;margin:0 auto 28px;padding:0 18px">
+    Prototype status: browser-only demonstration. No trained CNN, clinical CLAHE pipeline, Grad-CAM model explanation, secure server, or cloud synchronization is connected. Do not use for medical decisions.
 </div>
+</main>
+
+<script>
+
+let role = '';
+let page = '';
+let fileUrl = '';
+let currentAccount = null;
+let pendingImage = '';
+
+const names = {
+    patient: 'Patient',
+    worker: 'Health worker',
+    doctor: 'Doctor',
+    admin: 'PHC / District admin'
+};
+
+const menus = {
+    patient: [
+        ['report', 'My report'],
+        ['history', 'My screening history'],
+        ['referrals', 'My referral & review']
+    ],
+
+    worker: [
+        ['capture', 'New screening'],
+        ['patients', 'Patient records'],
+        ['files', 'File manager']
+    ],
+
+    doctor: [
+        ['referrals', 'Patients to be checked'],
+        ['review', 'Reviewed patients']
+    ],
+
+    admin: [
+        ['dashboard', 'Overview'],
+        ['camps', 'Screening camps'],
+        ['tracking', 'Referral tracking'],        ['reports', 'Reports & analytics']
+    ]
+};
+
+let authMode = 'signin';
+
+
+function readStore(key, fallback) {
+    try {
+        return JSON.parse(
+            localStorage.getItem(key) || JSON.stringify(fallback)
+        );
+    } catch(e) {
+        return fallback;
+    }
+}
+
+
+function writeStore(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+
+
+function accounts() {
+    return readStore('retinacare_accounts', {});
+}
+
+
+function setAuthMode(mode) {
+
+    authMode = mode;
+
+    const signup = mode === 'signup';
+
+    document.getElementById('authTitle').childNodes[0].textContent =
+        signup ? 'Create account ' : 'Sign in ';
+
+    document.getElementById('signinTab').className =
+        signup ? 'secondary' : '';
+
+    document.getElementById('signupTab').className =
+        signup ? '' : 'secondary';
+
+    ['userName', 'email', 'confirmPassword'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', !signup);
+    });
+
+    ['nameLabel', 'emailLabel', 'confirmLabel'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', !signup);
+    });
+
+    document.getElementById('password').autocomplete =
+        signup ? 'new-password' : 'current-password';
+
+    document.getElementById('authSubmit').textContent =
+        signup ? 'Create account' : 'Continue →';
+
+    document.getElementById('authMessage').textContent =
+        signup
+        ? 'Create an account for the selected role.'
+        : 'Choose your role, then sign in with your account.';
+}
+
+
+function pick(r, b) {
+
+    role = r;
+
+    document.querySelectorAll('.role').forEach(x => {
+        x.classList.remove('selected');
+    });
+
+    b.classList.add('selected');
+
+    document.getElementById('chosen').textContent =
+        '— ' + names[r];
+
+    document.getElementById('authMessage').textContent =
+        authMode === 'signup'
+        ? 'Your new account will be registered as: ' + names[r]
+        : 'Sign in as ' + names[r] + '.';
+}
+
+
+function handleAuth(e) {
+
+    e.preventDefault();
+
+    const id = document.getElementById('uid').value.trim();
+
+    const password = document.getElementById('password').value;
+
+    if (!role) {
+        document.getElementById('authMessage').textContent =
+            'Please select a role above.';
+        return;
+    }
+
+    const all = accounts();
+
+    const key = role + ':' + id.toLowerCase();
+
+    if (authMode === 'signup') {
+
+        const fullName =
+            document.getElementById('userName').value.trim();
+
+        const confirm =
+            document.getElementById('confirmPassword').value;
+
+        if (!id || !fullName || password.length < 6 ||
+            password !== confirm) {
+
+            document.getElementById('authMessage').textContent =
+                'Enter all required details, use at least 6 password characters, and make both passwords match.';
+
+            return;
+        }
+
+        if (all[key]) {
+
+            document.getElementById('authMessage').textContent =
+                'This account already exists. Please sign in.';
+
+            return;
+        }
+
+        all[key] = {
+            role,
+            id,
+            name: fullName,
+            email: document.getElementById('email').value.trim(),
+            password
+        };
+
+        writeStore('retinacare_accounts', all);
+
+        openWorkspace(all[key]);
+
+    } else {
+
+        if (!all[key]) {
+
+            document.getElementById('authMessage').textContent =
+                'No account found. Choose Create account first.';
+
+            return;
+        }
+
+        if (all[key].password !== password) {
+
+            document.getElementById('authMessage').textContent =
+                'Incorrect password.';
+
+            return;
+        }
+
+        openWorkspace(all[key]);
+    }
+}
+
+
+function openWorkspace(account) {
+
+    currentAccount = account;
+
+    role = account.role;
+
+    document.getElementById('login').classList.add('hidden');
+
+    document.getElementById('workspace').classList.remove('hidden');
+
+    document.getElementById('logout').hidden = false;
+
+    document.getElementById('who').textContent =
+        account.name || account.id;
+
+    document.getElementById('roleName').textContent =
+        names[role];
+    updateConnectionStatus();
+
+    document.getElementById('nav').innerHTML =
+        menus[role].map(([p, n]) =>
+            `<button type="button" onclick="show('${p}')" id="n-${p}">${n}</button>`
+        ).join('');
+
+    show(menus[role][0][0]);
+}
+
+
+function signOut() {
+
+    role = '';
+
+    currentAccount = null;
+
+    document.getElementById('workspace').classList.add('hidden');
+
+    document.getElementById('login').classList.remove('hidden');
+
+    document.getElementById('logout').hidden = true;
+
+    document.getElementById('authForm').reset();
+
+    setAuthMode('signin');
+
+    document.querySelectorAll('.role').forEach(x => {
+        x.classList.remove('selected');
+    });
+
+    document.getElementById('chosen').textContent =
+        '— choose a role';
+}
+
+
+function updateConnectionStatus() {
+    const el = document.getElementById('connectionStatus');
+    if (!el) return;
+    el.textContent = navigator.onLine
+        ? '● Online · records remain on this device'
+        : '● Offline · local records remain on this device';
+}
+
+window.addEventListener('online', updateConnectionStatus);
+window.addEventListener('offline', updateConnectionStatus);
+
+function referralForGrade(grade) {
+    return ['Moderate', 'Severe', 'Proliferative'].includes(grade);
+}
+
+function getRecords() {
+    return readStore('retinacare_records', []);
+}
+
+
+function saveRecords(rows) {
+    writeStore('retinacare_records', rows);
+}
+
+
+function myRecords() {
+
+    return getRecords().filter(r =>
+        String(r.patientId).toLowerCase() ===
+        String(currentAccount.id).toLowerCase()
+    );
+}
+
+
+function staffRecords() {
+    return getRecords();
+}
+
+
+function esc(s) {
+
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c]));
+}
+
+
+function head(t, s) {
+
+    return `
+        <div class="muted">${names[role]} WORKSPACE</div>
+        <h1>${t}</h1>
+        <p>${s}</p>
+    `;
+}
+
+
+function stats(a, b, c) {
+
+    return `
+        <div class="stats">
+
+            <div class="card">
+                Screened
+                <strong>${a}</strong>
+            </div>
+
+            <div class="card">
+                Referrals
+                <strong>${b}</strong>
+            </div>
+
+            <div class="card">
+                Reviewed
+                <strong>${c}</strong>
+            </div>
+
+        </div>
+    `;
+}
+
+
+function recordTable(rows, staff = true) {
+
+    if (!rows.length) {
+        return `
+            <div class="panel">
+                <p>No saved patient records yet.</p>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="panel">
+
+            <div style="overflow:auto">
+
+                <table>
+
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Eye</th>
+                        <th>DR grade</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+
+                    ${rows.map(r => `
+                        <tr>
+                            <td>${esc(r.patientId)}</td>
+                            <td>${esc(r.patientName)}</td>
+                            <td>${esc(r.date)}</td>
+                            <td>${esc(r.eye)}</td>
+                            <td>${esc(r.grade || 'Pending')}</td>
+                            <td>${esc(r.reviewStatus || 'Awaiting review')}</td>
+                            <td>
+                                <button class="secondary"
+                                    onclick="openRecord('${esc(r.id)}')">
+                                    Open
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('')}
+
+                </table>
+
+            </div>
+
+        </div>
+    `;
+}
+
+
+function openRecord(id) {
+
+    const r = getRecords().find(x => x.id === id);
+
+    if (!r) return;
+
+    const patientView = role === 'patient';
+
+    if (patientView &&
+        String(r.patientId).toLowerCase() !==
+        String(currentAccount.id).toLowerCase()) {
+        return;
+    }
+
+    if (role === 'doctor' &&
+        !r.referred &&
+        r.reviewStatus !== 'Reviewed') {
+        return;
+    }
+
+    let v = head(
+        'Patient screening record',
+        patientView
+        ? 'Your saved screening image, result and doctor review.'
+        : 'Review the saved image and patient screening details.'
+    );
+
+    v += `
+        <div class="panel">
+
+            <h2>
+                ${esc(r.patientName)} · ${esc(r.patientId)}
+            </h2>
+
+            <p>
+                ${esc(r.date)} · ${esc(r.eye)} · ${esc(r.camp)}
+            </p>
+
+            ${
+                r.image
+                ? `
+                    <img src="${r.image}"
+                        alt="Fundus image for ${esc(r.patientName)}"
+                        style="max-width:100%;max-height:340px;display:block;margin:14px auto;border-radius:10px">
+                `
+                : `
+                    <div class="notice">
+                        No fundus image was attached to this record.
+                    </div>
+                `
+            }
+
+            <h3>Screening result: ${esc(r.grade || 'Pending')}</h3>
+
+            <p><span class="pill-demo">${esc(r.resultType || 'LEGACY DEMO RECORD')}</span></p>
+            <p>${esc(r.aiNote || 'No screening note saved.')}</p>
+            <p class="muted">Model confidence: unavailable · Grad-CAM: not connected · Sync: ${esc(r.syncStatus || 'Local browser storage')}</p>
+
+            <h3>Doctor review</h3>
+
+            <p>
+                ${esc(r.review || 'The doctor has not added a review yet.')}
+            </p>
+
+            <p class="muted">
+                Review status: ${esc(r.reviewStatus || 'Awaiting review')}
+            </p>
+
+            ${
+                role === 'doctor'
+                ? `
+                    <label>Clinical review / advice for patient</label>
+
+                    <textarea id="reviewText" rows="4"
+                        placeholder="Write the review and next steps">${esc(r.review || '')}</textarea>
+
+                    <label>Review status</label>
+
+                    <select id="reviewStatus">
+
+                        <option ${r.reviewStatus === 'Reviewed' ? 'selected' : ''}>
+                            Reviewed
+                        </option>
+
+                        <option ${r.reviewStatus === 'Appointment scheduled' ? 'selected' : ''}>
+                            Appointment scheduled
+                        </option>
+
+                        <option ${r.reviewStatus === 'More tests required' ? 'selected' : ''}>
+                            More tests required
+                        </option>
+
+                    </select>
+
+                    <button onclick="saveReview('${esc(r.id)}')">
+                        Save doctor review
+
+                    </button>
+                `
+                : ''
+            }
+
+        </div>
+    `;
+
+    document.getElementById('view').innerHTML = v;
+}
+
+
+function show(p) {
+
+    page = p;
+
+    document.querySelectorAll('#nav button').forEach(x => {
+        x.classList.toggle('active', x.id === 'n-' + p);
+    });
+
+    let v = '';
+
+    const all = staffRecords();
+
+    const mine = myRecords();
+
+
+    if (role === 'patient' && p === 'report') {
+
+        const latest = mine.slice().sort(
+            (a, b) => b.createdAt - a.createdAt
+        )[0];
+
+        v = head(
+            'Your screening report',
+            'Only your own saved screening records are shown here.'
+        );
+
+        if (latest) {
+
+            v += `
+                <div class="panel">
+
+                    <h2>${esc(latest.grade || 'Screening pending')}</h2>
+
+                    <p>
+                        ${esc(latest.date)} · ${esc(latest.eye)}
+                    </p>
+
+                    ${
+                        latest.image
+                        ? `
+                            <img src="${latest.image}"
+                                alt="Your fundus image"
+                                style="max-width:100%;max-height:260px;display:block;margin:auto">
+                        `
+                        : ''
+                    }
+
+                    <p><span class="pill-demo">DEMO RECORD · NOT A DIAGNOSIS</span></p>
+                    <p>${esc(latest.aiNote || 'Your report is saved.')}</p>
+
+                    <h3>Doctor review</h3>
+
+                    <p>
+                        ${esc(latest.review || 'Your doctor has not added a review yet.')}
+                    </p>
+
+                    <p class="muted">
+                        ${esc(latest.reviewStatus || 'Awaiting review')}
+                    </p>
+
+                    <button class="secondary"
+                        onclick="openRecord('${esc(latest.id)}')">
+                        Open full record
+                    </button>
+
+                </div>
+            `;
+
+        } else {
+
+            v += `
+                <div class="panel">
+                    <p>
+                        No screening record is linked to this account yet.
+                        Ask the health worker to use your Patient ID when
+                        saving your screening.
+                    </p>
+                </div>
+            `;
+        }
+
+        v += `
+            <div class="panel">
+
+                <h3>Listen to your report</h3>
+
+                <select id="lang" onchange="translate()">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+
+                <p id="translation">
+                    Your screening history and doctor review are shown above.
+                </p>
+
+                <button class="secondary" onclick="speak()">
+                    🔊 Listen
+                </button>
+
+            </div>
+        `;
+
+    } else if (role === 'patient' && p === 'history') {
+
+        v = head(
+            'My screening history',
+            'Private history: only records with your own Patient ID appear here.'
+        ) + recordTable(mine, false);
+
+    } else if (role === 'patient' && p === 'referrals') {
+
+        v = head(
+            'My referral & doctor review',
+            'Your referral progress and the review written by your doctor.'
+        );
+
+        v += mine.length
+            ? mine.map(r => `
+                <div class="panel">
+
+                    <h3>
+                        ${esc(r.date)} · ${esc(r.grade || 'Pending')}
+                    </h3>
+
+                    <p>
+                        Status: ${esc(r.reviewStatus || 'Awaiting review')}
+                    </p>
+
+                    <p>
+                        <b>Doctor review:</b>
+                        ${esc(r.review || 'Not reviewed yet')}
+                    </p>
+
+                </div>
+            `).join('')
+            : `
+                <div class="panel">
+                    No referral information is available yet.
+                </div>
+            `;
+
+    } else if (role === 'worker' && p === 'capture') {
+
+        v = head(
+            'New screening',
+            'Save a local prototype record for the patient and clinical review workflow. This frontend does not run a trained DR model.'
+        ) + `
+
+            <div class="panel">
+
+                <label>
+                    Patient ID (must match the patient login ID)
+                </label>
+
+                <input id="pid" placeholder="e.g. PT-1045">
+
+                <label>Patient name</label>
+
+                <input id="pname" placeholder="Patient full name">
+
+                <label>Screening camp</label>
+
+                <select id="camp">
+                    <option>Berasia Camp 01</option>
+                    <option>PHC Screening Camp</option>
+                    <option>Village Camp B</option>
+                </select>
+
+                <label>Eye</label>
+
+                <select id="eye">
+                    <option>Right eye</option>
+                    <option>Left eye</option>
+                    <option>Both eyes</option>
+                </select>
+
+                <div class="drop">
+
+                    <b>Upload fundus photograph</b>
+
+                    <input id="fundusFile" type="file"
+                        accept="image/*" onchange="preview(event)">
+
+                    <img id="preview" class="preview hidden">
+
+                </div>
+
+                <p class="muted">
+                    Image checks below are basic browser-side screening checks only. They are not a validated medical image-quality model.
+                </p>
+
+                <div id="qualityResult" class="notice" aria-live="polite">
+                    Upload an image to run basic file, dimension, brightness and contrast checks.
+                </div>
+
+                <div class="pipeline">
+                    <b>Screening pipeline status</b>
+                    <div class="status-grid">
+                        <div class="status-card"><b>1. Image upload</b><span id="stepUpload">Waiting for image</span></div>
+                        <div class="status-card"><b>2. Quality gate</b><span id="stepQuality">Not checked</span></div>
+                        <div class="status-card"><b>3. CLAHE</b><span class="pill-demo">Backend/model integration pending</span></div>
+                        <div class="status-card"><b>4. CNN classification</b><span class="pill-demo">Not connected</span></div>
+                        <div class="status-card"><b>5. Grad-CAM</b><span class="pill-demo">Not connected</span></div>
+                        <div class="status-card"><b>6. Report</b><span>Local demo record only</span></div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="grade()">
+                    Generate clearly labelled demo result
+                </button>
+
+                <div id="gradeResult"></div>
+
+                <div class="pipeline">
+                    <b>Grad-CAM explanation</b>
+                    <div class="heatmap-placeholder">
+                        Grad-CAM heatmap will appear here after a trained model and backend are connected. No simulated heatmap is shown.
+                    </div>
+                </div>
+
+                <label>DR grade (manual demo selection)</label>
+
+                <select id="gradeSelect">
+                    <option>No DR</option>
+                    <option>Mild</option>
+                    <option selected>Moderate</option>
+                    <option>Severe</option>
+                    <option>Proliferative</option>
+                </select>
+
+                <label>Screening note</label>
+
+                <textarea id="aiNote" rows="2">Manual demo selection only. No AI model prediction has been performed. Requires qualified clinician assessment.</textarea>
+
+                <button type="button" onclick="savePatientRecord()">
+                    Save patient record
+                </button>
+
+                <p class="muted" id="saveMsg"></p>
+
+            </div>
+        `;
+
+    } else if (role === 'worker' && p === 'patients') {
+
+        v = head(
+            'Patient records',
+            'Health workers can view and manage all records saved in this local demo.'
+        ) + recordTable(all);
+
+    } else if (role === 'worker' && p === 'files') {
+
+        v = head(
+            'File manager',
+            'Saved fundus images and report records.'
+        ) + recordTable(all);
+
+    } else if (role === 'doctor' && p === 'referrals') {
+
+        const todo = all.filter(r =>
+            r.referred &&
+            r.reviewStatus !== 'Reviewed' &&
+            r.reviewStatus !== 'Appointment scheduled' &&
+            r.reviewStatus !== 'More tests required'
+        );
+
+        v = head(
+            'Patients to be checked',
+            'Open a referral, inspect the fundus image and write a doctor review.'
+        ) + recordTable(todo);
+
+    } else if (role === 'doctor' && p === 'review') {
+
+        const done = all.filter(r =>
+            r.review &&
+            r.review.trim() &&
+            r.reviewStatus !== 'Awaiting review'
+        );
+
+        v = head(
+            'Reviewed patients',
+            'Patients already checked and saved with a doctor review.'
+        ) + recordTable(done);
+
+    } else if (role === 'admin' && p === 'dashboard') {
+
+        v = head(
+            'Programme overview',
+            'District-level snapshot from saved demo records.'
+        ) +
+        stats(
+            all.length,
+            all.filter(r => r.referred).length,
+            all.filter(r => r.review).length
+        ) +
+        recordTable(all);
+
+    } else if (role === 'admin' && p === 'camps') {
+
+        v = head(
+            'Screening camps',
+            'Monitor saved screening records by camp.'
+        ) + recordTable(all);
+
+    } else if (role === 'admin' && p === 'tracking') {
+
+        v = head(
+            'Referral tracking',
+            'Track referrals and completed doctor reviews.'
+        ) +
+        stats(
+            all.length,
+            all.filter(r => r.referred).length,
+            all.filter(r => r.review).length
+        ) +
+        recordTable(all);
+
+    } else if (role === 'admin' && p === 'reports') {
+
+        v = head(
+            'Reports & analytics',
+            'Summary of records saved in this browser. Cloud sync is not connected in this frontend-only build.'
+        ) +
+        stats(
+            all.length,
+            all.filter(r => r.referred).length,
+            all.filter(r => r.review).length
+        ) +
+        `<div class="notice">Offline storage: records are stored in this browser using localStorage. Cloud synchronization is not implemented; exported CSV files are a manual backup only.</div>
+            <button onclick="exportRecords()">
+                Export records CSV
+            </button>
+        `;
+    }
+
+    document.getElementById('view').innerHTML = v;
+}
+function preview(e) {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+
+    const quality = document.getElementById('qualityResult');
+    const uploadStep = document.getElementById('stepUpload');
+    const qualityStep = document.getElementById('stepQuality');
+    const previewImage = document.getElementById('preview');
+
+    if (!f.type.startsWith('image/')) {
+        quality.textContent = 'Please choose an image file.';
+        e.target.value = '';
+        return;
+    }
+    if (f.size > 12 * 1024 * 1024) {
+        quality.textContent = 'File is larger than 12 MB. Choose a smaller image for this browser demo.';
+        e.target.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        pendingImage = reader.result;
+        previewImage.src = pendingImage;
+        previewImage.classList.remove('hidden');
+        uploadStep.textContent = 'Image loaded';
+
+        const img = new Image();
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d', {willReadFrequently:true});
+            const w = Math.min(img.naturalWidth, 320);
+            const h = Math.max(1, Math.round(img.naturalHeight * (w / img.naturalWidth)));
+            canvas.width = w; canvas.height = h;
+            ctx.drawImage(img, 0, 0, w, h);
+            const pixels = ctx.getImageData(0, 0, w, h).data;
+            let sum = 0, sumSq = 0, count = 0;
+            for (let i = 0; i < pixels.length; i += 16) {
+                const y = 0.299*pixels[i] + 0.587*pixels[i+1] + 0.114*pixels[i+2];
+                sum += y; sumSq += y*y; count++;
+            }
+            const mean = sum / count;
+            const deviation = Math.sqrt(Math.max(0, sumSq/count - mean*mean));
+            const flags = [];
+            if (img.naturalWidth < 300 || img.naturalHeight < 300) flags.push('low pixel dimensions');
+            if (mean < 35) flags.push('very dark image');
+            if (mean > 225) flags.push('very bright image');
+            if (deviation < 18) flags.push('low contrast');
+            const passed = flags.length === 0;
+            qualityStep.textContent = passed ? 'Basic checks passed' : 'Review image';
+            quality.className = passed ? 'notice' : 'notice';
+            quality.innerHTML = passed
+                ? `Basic checks passed (${img.naturalWidth} × ${img.naturalHeight}px; mean brightness ${mean.toFixed(0)}; contrast estimate ${deviation.toFixed(0)}). This does not confirm clinical image quality.`
+                : `Image needs review: ${flags.join(', ')}. Dimensions: ${img.naturalWidth} × ${img.naturalHeight}px. These simple checks cannot reliably detect blur or confirm that a retinal image is suitable for diagnosis.`;
+        };
+        img.onerror = () => { quality.textContent = 'The selected file could not be read as an image.'; };
+        img.src = pendingImage;
+    };
+    reader.readAsDataURL(f);
+}
+
+function grade() {
+    const box = document.getElementById('gradeResult');
+    const g = document.getElementById('gradeSelect');
+    if (!pendingImage) {
+        box.innerHTML = '<div class="notice">Upload a retinal image first. No AI analysis is available in this frontend-only version.</div>';
+        return;
+    }
+    const gradeValue = g ? g.value : 'Moderate';
+    box.innerHTML = `
+        <div class="notice">
+            <span class="pill-demo">DEMO ONLY · NOT AI OUTPUT</span>
+            <h3>Manually selected example: ${esc(gradeValue)}</h3>
+            This value was selected from the form. The uploaded image was not analysed by a CNN. No model confidence score or Grad-CAM explanation is available until the backend and trained model are connected.
+            <p><b>Referral demo rule:</b> ${referralForGrade(gradeValue) ? 'This selected example is marked for clinician review.' : 'This selected example does not trigger the prototype referral flag.'}</p>
+        </div>`;
+}
+
+
+function savePatientRecord() {
+
+    const patientId =
+        document.getElementById('pid').value.trim();
+
+    const patientName =
+        document.getElementById('pname').value.trim();
+
+    if (!patientId || !patientName) {
+
+        document.getElementById('saveMsg').textContent =
+            'Enter Patient ID and patient name before saving.';
+
+        return;
+    }
+
+    const rows = getRecords();
+
+    const gradeValue =
+        document.getElementById('gradeSelect').value;
+
+    const rec = {
+
+        id: 'REC-' + Date.now(),
+
+        patientId,
+
+        patientName,
+
+        camp: document.getElementById('camp').value,
+
+        eye: document.getElementById('eye').value,
+
+        date: new Date().toLocaleDateString(),
+
+        createdAt: Date.now(),
+
+        grade: gradeValue,
+
+        resultType: 'MANUAL DEMO - NOT AI PREDICTION',
+
+        modelConfidence: null,
+
+        gradCamAvailable: false,
+
+        syncStatus: 'Saved locally - cloud sync not connected',
+
+        aiNote: document.getElementById('aiNote').value,
+
+        image: pendingImage,
+
+        review: '',
+
+        reviewStatus: 'Awaiting review',
+
+        referred: referralForGrade(gradeValue)
+    };
+
+    rows.push(rec);
+
+    saveRecords(rows);
+
+    pendingImage = '';
+
+    document.getElementById('saveMsg').textContent =
+        'Record saved. It is now available to the doctor/health worker/admin and to the matching patient account only.';
+
+    document.getElementById('pid').value = '';
+
+    document.getElementById('pname').value = '';
+
+    document.getElementById('fundusFile').value = '';
+
+    document.getElementById('preview').classList.add('hidden');
+
+    document.getElementById('gradeResult').innerHTML = '';
+}
+
+
+function saveReview(id) {
+
+    const rows = getRecords();
+
+    const r = rows.find(x => x.id === id);
+
+    if (!r) return;
+
+    r.review =
+        document.getElementById('reviewText').value.trim();
+
+    r.reviewStatus =
+        document.getElementById('reviewStatus').value;
+
+    r.reviewedAt = new Date().toISOString();
+
+    saveRecords(rows);
+
+    show('review');
+}
+
+
+function translate() {
+
+    const l = document.getElementById('lang').value;
+
+    const latest = myRecords().slice().sort((a,b) => b.createdAt-a.createdAt)[0];
+    const gradeText = latest ? latest.grade : 'not available';
+    const statusText = latest ? latest.reviewStatus : 'not available';
+    const text = {
+        en: `Latest saved demo grade: ${gradeText}. Doctor review status: ${statusText}. This browser prototype does not perform AI diagnosis. Please follow advice from a qualified eye-care professional.`,
+        hi: `नवीनतम सहेजा गया डेमो ग्रेड: ${gradeText}। डॉक्टर की समीक्षा की स्थिति: ${statusText}। यह ब्राउज़र प्रोटोटाइप AI निदान नहीं करता। कृपया योग्य नेत्र-चिकित्सक की सलाह लें।`,
+        ta: `சமீபத்திய சேமிக்கப்பட்ட டெமோ தரம்: ${gradeText}. மருத்துவர் மதிப்பாய்வு நிலை: ${statusText}. இந்த உலாவி முன்மாதிரி AI நோயறிதலைச் செய்யாது. தகுதியான கண் மருத்துவரின் ஆலோசனையைப் பெறவும்.`
+    };
+    document.getElementById('translation').textContent = text[l];
+}
+
+
+function speak() {
+
+    if (!('speechSynthesis' in window)) {
+
+        alert('Speech playback is not supported in this browser.');
+
+        return;
+    }
+
+    const l = document.getElementById('lang').value;
+
+    const utterance = new SpeechSynthesisUtterance(
+        document.getElementById('translation').textContent
+    );
+
+    const locale = {
+        en: 'en-IN',
+        hi: 'hi-IN',
+        ta: 'ta-IN'
+    }[l];
+
+    utterance.lang = locale;
+
+    function play() {
+
+        const voices = window.speechSynthesis.getVoices();
+
+        const exact = voices.find(v =>
+            v.lang.toLowerCase() === locale.toLowerCase()
+        );
+
+        const partial = voices.find(v =>
+            v.lang.toLowerCase().startsWith(l + '-')
+        );
+
+        if (exact || partial) {
+            utterance.voice = exact || partial;
+        }
+
+        utterance.rate = 0.92;
+
+        window.speechSynthesis.cancel();
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    const voices = window.speechSynthesis.getVoices();
+
+    if (voices.length) {
+
+        play();
+
+    } else {
+
+        window.speechSynthesis.onvoiceschanged = () => play();
+
+        setTimeout(() => {
+
+            if (!window.speechSynthesis.speaking) {
+                play();
+            }
+
+        }, 700);
+    }
+}
+
+
+function exportRecords() {
+
+    const rows = getRecords();
+
+    const headers = [
+        'Patient ID',
+        'Name',
+        'Date',
+        'Camp',
+        'Eye',
+        'Grade',
+        'Referral',
+        'Review status',
+        'Doctor review'
+    ];
+
+    const csv = [
+        headers,
+        ...rows.map(r => [
+            r.patientId,
+            r.patientName,
+            r.date,
+            r.camp,
+            r.eye,
+            r.grade,
+            r.referred ? 'Yes' : 'No',
+            r.reviewStatus,
+            r.review
+        ])
+    ].map(row =>
+        row.map(x =>
+            '"' + String(x ?? '').replace(/"/g, '""') + '"'
+        ).join(',')
+    ).join('\n');
+
+    const a = document.createElement('a');
+
+    a.href = URL.createObjectURL(
+        new Blob([csv], {type: 'text/csv'})
+    );
+
+    a.download = 'retinacare_records.csv';
+
+    a.click();
+
+    URL.revokeObjectURL(a.href);
+}
+
+</script>
 
 </body>
 </html>
